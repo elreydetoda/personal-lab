@@ -1,11 +1,10 @@
 kind: Cluster
 name: pokemon-gym
 kubernetes:
-  version: v1.37.2
+  version: v1.37.4
 talos:
-  version: v1.14.6
+  version: v1.14.8
 patches:
-
   - name: cluster-network
     inline:
       apiVersion: v1alpha1
