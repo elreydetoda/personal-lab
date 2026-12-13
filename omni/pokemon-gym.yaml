@@ -5,20 +5,24 @@ kubernetes:
 talos:
   version: v1.14.6
 patches:
+
   - name: cluster-network
     inline:
-      cluster:
-        apiServer:
-          certSANs:
-            - pallet-town.dev.elrey.casa
-            - 127.0.0.1
-            - 172.16.100.99
-        network:
-          podSubnets:
-            - 10.224.0.0/16
-          serviceSubnets:
-            - 10.240.0.0/16
-  - file: patches/machine-sysctls.yaml
+      apiVersion: v1alpha1
+      kind: KubeNetworkConfig
+      podSubnets:
+        - 10.224.0.0/16
+      serviceSubnets:
+        - 10.240.0.0/16
+  - name: machine-sysctls
+    inline:
+      apiVersion: v1alpha1
+      kind: SysctlConfig
+      params:
+        fs.inotify.max_user_watches: "1048576"
+        fs.inotify.max_user_instances: "8192"
+        net.core.rmem_max: "7500000"
+        net.core.wmem_max: "7500000"
 systemExtensions:
   - siderolabs/qemu-guest-agent
   - siderolabs/iscsi-tools
@@ -26,12 +30,26 @@ systemExtensions:
 ---
 kind: ControlPlane
 patches:
+  - name: cluster-api-server
+    inline:
+      apiVersion: v1alpha1
+      kind: KubeAPIServerConfig
+      certExtraSANs:
+        - pallet-town.dev.elrey.casa
+        - 127.0.0.1
+        - 172.16.100.99
+
+  - name: dev-control-plane-dns
+    inline:
+      apiVersion: v1alpha1
+      kind: ResolverConfig
+      nameservers:
+        - address: 172.16.100.1
+
   - name: dev-control-plane-network
     inline:
       machine:
         network:
-          nameservers:
-            - 172.16.100.1
           interfaces:
             - deviceSelector:
                 physical: true
@@ -45,12 +63,17 @@ machineClass:
 kind: Workers
 name: workers
 patches:
+  - name: dev-worker-dns
+    inline:
+      apiVersion: v1alpha1
+      kind: ResolverConfig
+      nameservers:
+        - address: 172.16.30.1
+
   - name: dev-worker-network
     inline:
       machine:
         network:
-          nameservers:
-            - 172.16.30.1
           interfaces:
             - deviceSelector:
                 physical: true
