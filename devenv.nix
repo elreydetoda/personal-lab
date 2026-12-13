@@ -29,6 +29,7 @@ in
     pkgs-unstable.terragrunt # 0.83.2
     pkgs-unstable.fluxcd # 2.6.4
     pkgs-unstable.kubernetes-helm # 3.18.4
+    pkgs-unstable.sonobuoy # v0.57.3
   ];
 
   # https://devenv.sh/languages/

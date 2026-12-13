@@ -1,15 +1,16 @@
 kind: Cluster
 name: pokemon-palace
 kubernetes:
-  version: v1.33.3
+  version: v1.37.2
 talos:
-  version: v1.10.5
+  version: v1.14.6
 patches:
   - name: cluster-network
     inline:
       cluster:
         apiServer:
           certSANs:
+            - new-island.prd.elrey.casa
             - 127.0.0.1
             - 172.16.100.255
         network:
