@@ -1,0 +1,80 @@
+---
+metadata:
+  namespace: default
+  type: MachineClasses.omni.sidero.dev
+  id: pokemon-gym-dev-control-plane
+spec:
+  matchlabels: []
+  autoprovision:
+    providerid: proxmox
+    kernelargs: []
+    metavalues: []
+    providerdata: |
+      cores: 2
+      sockets: 1
+      memory: 4096
+      disk_size: 32
+      cpu_type: x86-64-v2-AES
+      network_bridge: vmbr0
+      vlan: 100
+      storage_selector: 'name == "datastore"'
+---
+metadata:
+  namespace: default
+  type: MachineClasses.omni.sidero.dev
+  id: pokemon-gym-dev-worker
+spec:
+  matchlabels: []
+  autoprovision:
+    providerid: proxmox
+    kernelargs: []
+    metavalues: []
+    providerdata: |
+      cores: 2
+      sockets: 1
+      memory: 4096
+      disk_size: 32
+      cpu_type: x86-64-v2-AES
+      network_bridge: vmbr0
+      vlan: 30
+      storage_selector: 'name == "datastore"'
+---
+metadata:
+  namespace: default
+  type: MachineClasses.omni.sidero.dev
+  id: pokemon-gym-prod-control-plane
+spec:
+  matchlabels: []
+  autoprovision:
+    providerid: proxmox
+    kernelargs: []
+    metavalues: []
+    providerdata: |
+      cores: 2
+      sockets: 1
+      memory: 4096
+      disk_size: 32
+      cpu_type: x86-64-v2-AES
+      network_bridge: vmbr0
+      vlan: 100
+      storage_selector: 'name == "datastore"'
+---
+metadata:
+  namespace: default
+  type: MachineClasses.omni.sidero.dev
+  id: pokemon-gym-prod-worker
+spec:
+  matchlabels: []
+  autoprovision:
+    providerid: proxmox
+    kernelargs: []
+    metavalues: []
+    providerdata: |
+      cores: 5
+      sockets: 1
+      memory: 15360
+      disk_size: 32
+      cpu_type: x86-64-v2-AES
+      network_bridge: vmbr0
+      vlan: 30
+      storage_selector: 'name == "datastore"'

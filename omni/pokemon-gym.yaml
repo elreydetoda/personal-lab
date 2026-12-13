@@ -1,0 +1,59 @@
+kind: Cluster
+name: pokemon-gym
+kubernetes:
+  version: v1.33.3
+talos:
+  version: v1.10.5
+patches:
+  - name: cluster-network
+    inline:
+      cluster:
+        apiServer:
+          certSANs:
+            - 127.0.0.1
+            - 172.16.100.99
+        network:
+          podSubnets:
+            - 10.224.0.0/16
+          serviceSubnets:
+            - 10.240.0.0/16
+  - file: patches/machine-sysctls.yaml
+systemExtensions:
+  - siderolabs/qemu-guest-agent
+  - siderolabs/iscsi-tools
+  - siderolabs/util-linux-tools
+---
+kind: ControlPlane
+patches:
+  - name: dev-control-plane-network
+    inline:
+      machine:
+        network:
+          nameservers:
+            - 172.16.100.1
+          interfaces:
+            - deviceSelector:
+                physical: true
+              dhcp: true
+              vip:
+                ip: 172.16.100.99
+machineClass:
+  name: pokemon-gym-dev-control-plane
+  size: 1
+---
+kind: Workers
+name: workers
+patches:
+  - name: dev-worker-network
+    inline:
+      machine:
+        network:
+          nameservers:
+            - 172.16.30.1
+          interfaces:
+            - deviceSelector:
+                physical: true
+              dhcp: true
+machineClass:
+  name: pokemon-gym-dev-worker
+  size: 1
